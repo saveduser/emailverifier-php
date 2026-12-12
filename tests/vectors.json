@@ -1,0 +1,48 @@
+{
+  "singleInvalidSyntax": [
+    "",
+    "not-an-email",
+    "a@b@c.com",
+    "user@",
+    "@example.com"
+  ],
+  "invalidSyntaxBatch": [
+    "not-an-email",
+    "missing-domain@",
+    "@missing-local.com",
+    "two@@signs.com"
+  ],
+  "batchOptions": {
+    "workers": 2,
+    "timeoutMs": 500,
+    "maxRetries": 0,
+    "retryDelayMs": 10,
+    "batchTimeoutMs": 5000
+  },
+  "summarySample": {
+    "results": [
+      { "email": "a@example.com", "isSyntaxValid": true, "domainExists": true, "hasMXRecords": true, "isValid": true, "status": "valid" },
+      { "email": "bad", "isSyntaxValid": false, "domainExists": false, "hasMXRecords": false, "isValid": false, "status": "invalid_syntax" },
+      { "email": "b@missing.invalid", "isSyntaxValid": true, "domainExists": false, "hasMXRecords": false, "isValid": false, "status": "domain_not_found" },
+      { "email": "c@nomx.example", "isSyntaxValid": true, "domainExists": true, "hasMXRecords": false, "isValid": false, "status": "no_mx" },
+      { "email": "d@err.example", "isSyntaxValid": true, "domainExists": false, "hasMXRecords": false, "isValid": false, "status": "dns_failure", "error": "servfail" },
+      { "email": "e@slow.example", "isSyntaxValid": true, "domainExists": false, "hasMXRecords": false, "isValid": false, "status": "timeout", "error": "timed out" },
+      { "email": "f@cancel.example", "isSyntaxValid": true, "domainExists": false, "hasMXRecords": false, "isValid": false, "status": "cancelled", "error": "cancelled" }
+    ],
+    "expectedSummary": {
+      "total": 7,
+      "valid": 1,
+      "invalid": 6,
+      "inconclusive": 3,
+      "byStatus": {
+        "valid": 1,
+        "invalid_syntax": 1,
+        "domain_not_found": 1,
+        "no_mx": 1,
+        "dns_failure": 1,
+        "timeout": 1,
+        "cancelled": 1
+      }
+    }
+  }
+}
